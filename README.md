@@ -15,7 +15,7 @@
 | CSS | CSS natif + Custom Properties |
 | Animations | CSS-only (keyframes) |
 | Service Worker | Workbox (cache offline) |
-| Hébergement | Netlify (statique) |
+| Hébergement | GitHub Pages (statique) |
 | API météo | Open-Meteo (gratuit, sans clé) |
 
 ## Cahiers des charges

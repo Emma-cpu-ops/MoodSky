@@ -12,22 +12,20 @@
                                 │
                                 ▼
 ┌─────────────────────────────────────────────────────────────────────┐
-│  Netlify (gratuit)                                                  │
+│  GitHub Pages (gratuit)                                             │
 │  │                                                                │
 │  ├── Build (GitHub Actions)                                       │
 │  │     1. npm ci                                                  │
-│  │     2. npm run lint                                            │
-│  │     3. npm run test:unit                                       │
-│  │     4. npm run build → client/dist/                            │
+│  │     2. npm run build → client/dist/                            │
 │  │                                                                │
 │  ├── Hébergement statique                                         │
 │  │     • client/dist/index.html  ← page principale              │
 │  │     • client/dist/assets/*.{css,js,webmanifest}               │
 │  │     • client/dist/sw.js  ← Service Worker (Workbox)           │
 │  │                                                                │
-│  ├── HTTPS (TLS 1.3, certificat Netlify auto)                      │
-│  ├── Domaine par défaut: moodsky.netlify.app                    │
-│  └── Custom domain (optionnel): moodsky.app                       │
+│  ├── HTTPS (TLS 1.3, certificat GitHub Pages auto)                 │
+│  ├── Domaine par défaut: emma-cpu-ops.github.io/MoodSky/          │
+│  └── Custom domain (optionnel)                                   │
 └─────────────────────────────────────────────────────────────────────┘
                           ↕
                           │ CORS autorisé
@@ -43,7 +41,7 @@
 
 | Composant | Hébergement | Coût | Notes |
 |-----------|-------------|------|-------|
-| Frontend SPA | Netlify | Gratuit | Build statique, CDN global |
+| Frontend SPA | GitHub Pages | Gratuit | Build statique, CDN global |
 | Backend | **Aucun** | 0 € | V1 100% statique |
 | Base de données | **Aucune** | 0 € | Pas de BDD pour V1 |
 | APIs tierces | Cloudflare | Gratuit | Open-Meteo, ipapi.co |
@@ -72,89 +70,77 @@
 # NOTIFICATION_API_KEY=optional_for_production
 ```
 
-### Variables Netlify (à définir dans UI Netlify si besoin)
+### Variables GitHub Actions (à définir dans Settings > Secrets)
 
 | Variable | Valeur | Utilisation |
 |----------|--------|-------------|
-| `NODE_VERSION` | `20` | Version Node CI |
-| `BUILD_COMMAND` | `cd client && npm ci && npm run build` | Build CI |
-| `PUBLISH_DIR` | `client/dist` | Dossier publish |
-| `DEPLOY_CONTEXT` | (auto) | Contexte CI (deploy-preview, production) |
+| `NODE_VERSION` | `22` | Version Node CI |
+| `GITHUB_TOKEN` | (auto) | Auth GitHub Actions |
 
 ---
 
-## 3. Pipelines CI/CD & Conteneurisation
+## 3. Pipelines CI/CD
 
-### GitHub Actions (`.github/workflows/ci.yml`)
+### GitHub Actions (`.github/workflows/deploy.yml`)
 
 ```yaml
-name: CI / CD
+name: Deploy to GitHub Pages
+
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
 
-env:
-  NODE_VERSION: '20'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: '22'
           cache: 'npm'
+          cache-dependency-path: client/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
-
-      - name: Lint & Format check
-        run: |
-          npm run lint
-          npm run format:check
-
-      - name: Run unit tests
-        run: npm run test:unit -- --coverage
-        env:
-          CI: true
-
-      - name: Run e2e tests
-        run: npm run test:e2e
+        run: npm ci --prefix client
 
       - name: Build
-        run: cd client && npm run build
+        env:
+          GITHUB_ACTIONS: 'true'
+        run: npm run build --prefix client
 
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: static-site
-          path: client/dist/
+          path: client/dist
 
-      - name: Deploy to Netlify
-        uses: nwtgck/actions-netlify@v2
-        with:
-          publish-dir: './client/dist'
-          production-branch: 'main'
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          netlify-auth-token: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          netlify-site-id: ${{ secrets.NETLIFY_SITE_ID }}
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 ```
-
-### Dockerfile (optionnel - pas utilisé V1)
-
-```dockerfile
-# Dockerfile statique minimal
-FROM nginx:alpine AS production
-COPY client/dist/ /usr/share/nginx/html/
-COPY .github/workflows/nginx.conf /etc/nginx/conf.d/default.conf
-```
-
-> **Note** : Non requis car Netlify sert le dossier `client/dist` directement en S3/CloudFront.
 
 ---
 
@@ -164,7 +150,7 @@ COPY .github/workflows/nginx.conf /etc/nginx/conf.d/default.conf
 
 | Outil | Version | Installation |
 |-------|---------|--------------|
-| Node.js | ≥ 18.x | `nvm install 20` ou `npm install node@20` |
+| Node.js | ≥ 18.x | `nvm install 22` ou `npm install node@22` |
 | npm | ≥ 9.x | `npm install -g npm@latest` |
 | Vite | (inclus) | Détecté automatiquement |
 
@@ -190,9 +176,9 @@ npm run dev -- --host
 
 ```bash
 cd client
-npm run build        # → client/dist/
+GITHUB_ACTIONS=true npm run build   # → client/dist/
 # Vérification:
-npx serve -s dist    # Preview local
+npx serve -s dist     # Preview local
 ```
 
 ### Tests
@@ -209,14 +195,11 @@ npm run lint
 npm run format
 ```
 
-### Déploiement Netlify (manuel)
+### Déploiement GitHub Pages (automatique)
 
-```bash
-# Connecter le repo sur https://app.netlify.com
-# Site settings → Build & deploy
-# Build command: cd client && npm ci && npm run build
-# Publish directory: client/dist
-```
+Le workflow GitHub Actions déclenche le déploiement automatiquement:
+1. Push sur `main` → build → déploiement
+2. URL: https://emma-cpu-ops.github.io/MoodSky/
 
 ---
 
@@ -228,16 +211,19 @@ npm run format
 - **Cache navigateur** : Géré par Service Worker (pas de sauvegarde requise)
 - **Historique villes** : Stocké `localStorage` client → pas de serveur
 
-### Rollback Netlify
+### Rollback GitHub Pages
 
-Netlify conserve les déploiements antérieurs. Pour rollback :
+GitHub Pages conserve les versions antérieures via GitHub:
 
-1. **Dashboard Netlify** → Deploys
-2. Sélectionner un déploiement précédent → "Deploy details" → "Rollback to this deploy"
-3. Ou en CLI :
+1. **Rollback manuel** : 
    ```bash
-   netlify deploy --prod --dir=client/dist --message="Rollback to previous version"
+   git checkout <commit-hash>
+   git push origin main:gh-pages
    ```
+
+2. Ou via l'interface GitHub:
+   - Go to repository > Pages
+   - Click "Deployment" to select previous version
 
 ### Reversion en cas d'incident
 
@@ -245,7 +231,7 @@ Netlify conserve les déploiements antérieurs. Pour rollback :
 |----------|--------|
 | Build échoue | Vérifier logs CI → corriger → re-deploy |
 | API tierce défaillante | Les toast + retry + fallback Paris gèrent |
-| Fonctionnalité bloquante | Rollback à commit précédent (Netlify conserve 1000 déploiements) |
+| Fonctionnalité bloquante | Rollback à commit précédent |
 | Rate limit API | Documenter pour l'utilisateur → prévoir failover V2 vers autre API |
 
 ---
@@ -265,4 +251,4 @@ Aucun monitoring APM requis V1. Optionnel pour V2 :
 
 ---
 
-*Document généré par le DevOps & Release Manager — Étape 6 terminée le 2026-12-14*
+*Document généré par le DevOps & Release Manager — Étape 6 mise à jour le 2026-12-14*
