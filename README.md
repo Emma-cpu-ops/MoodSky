@@ -144,12 +144,33 @@ Voici mon idée de projet : [décris ton projet web ou mobile ici].
 Rédige docs/01-CAHIER-DES-CHARGES-PRODUIT.md selon la structure demandée dans agents/pm.md, puis mets l'étape 1 en ✅ Terminé dans docs/STATUS.md.
 
 ```
+###Exemple
+
+```text
+
+Lis AGENTS.md, agents/pm.md et docs/STATUS.md.
+Renseigne l'en-tête du projet et passe l'étape 1 (Product Manager) en statut 🟡 En cours dans docs/STATUS.md.
+Voici mon idée de projet : Dashboard météo animé avec une API REST publique gratuite, fond qui change selon la météo réelle.
+Rédige docs/01-CAHIER-DES-CHARGES-PRODUIT.md selon la structure demandée dans agents/pm.md, puis mets l'étape 1 en ✅ Terminé dans docs/STATUS.md.
+
+```
 
 ### 2. Architecte & UI/UX (`agents/architect.md` -> `docs/02-CAHIER-DES-CHARGES-TECHNIQUE.md`)
 
 ```text
 Lis AGENTS.md, agents/architect.md, docs/01-CAHIER-DES-CHARGES-PRODUIT.md et docs/STATUS.md.
-Mets à jour docs/STATUS.md pour l'étape 2 (🟡 En cours), rédige docs/02-CAHIER-DES-CHARGES-TECHNIQUE.md selon les règles de agents/architect.md, puis mets l'étape 2 en ✅ Terminé dans docs/STATUS.md.
+Mets à jour docs/STATUS.md pour l'étape 2 (🟡 En cours), rédige docs/02-CAHIER-DES-CHARGES-TECHNIQUE.md selon les règles de agents/architect.md,
+puis mets l'étape 2 en ✅ Terminé dans docs/STATUS.md.
+
+```
+
+###Exemple
+
+```text
+
+Lis AGENTS.md, agents/architect.md, docs/STATUS.md et docs/01-CAHIER-DES-CHARGES-PRODUIT.md.
+Passe l'étape 2 (Architecte & UI/UX) en statut 🟡 En cours dans docs/STATUS.md.
+Conçois l'architecture technique, le choix de l'API météo gratuite et le design system / animations sobres (protocole Ponytail), rédige docs/02-CAHIER-DES-CHARGES-TECHNIQUE.md selon agents/architect.md, puis mets l'étape 2 en ✅ Terminé dans docs/STATUS.md.
 
 ```
 
@@ -161,11 +182,35 @@ Mets à jour docs/STATUS.md pour l'étape 3 (🟡 En cours), implémente le back
 
 ```
 
+###Exemple
+
+```text
+
+Lis AGENTS.md, agents/backend.md, docs/STATUS.md, docs/01-CAHIER-DES-CHARGES-PRODUIT.md et docs/02-CAHIER-DES-CHARGES-TECHNIQUE.md.
+Passe l'étape 3 (Développeur Backend) en statut 🟡 En cours dans docs/STATUS.md.
+Rédige docs/04-CAHIER-DES-CHARGES-BACKEND.md selon agents/backend.md, implémente le périmètre backend prévu dans ton rôle en respectant la sobriété logicielle, puis mets l'étape 3 en ✅ Terminé dans docs/STATUS.md.
+
+```
+
 ### 4. Développeur Frontend / Mobile (`agents/frontend.md` -> `docs/03-CAHIER-DES-CHARGES-FRONTEND.md`)
 
 ```text
 Lis AGENTS.md, agents/frontend.md, docs/01-CAHIER-DES-CHARGES-PRODUIT.md, docs/02-CAHIER-DES-CHARGES-TECHNIQUE.md et docs/STATUS.md.
-Mets à jour docs/STATUS.md pour l'étape 4 (🟡 En cours), implémente le frontend/mobile dans son périmètre, rédige docs/03-CAHIER-DES-CHARGES-FRONTEND.md, puis mets l'étape 4 en ✅ Terminé dans docs/STATUS.md.
+Mets à jour docs/STATUS.md pour l'étape 4 (🟡 En cours),
+implémente le frontend/mobile dans son périmètre, rédige docs/03-CAHIER-DES-CHARGES-FRONTEND.md,
+puis mets l'étape 4 en ✅ Terminé dans docs/STATUS.md.
+
+```
+
+###Exemple
+
+```text
+
+Lis AGENTS.md, agents/frontend.md, docs/STATUS.md, docs/01-CAHIER-DES-CHARGES-PRODUIT.md, docs/02-CAHIER-DES-CHARGES-TECHNIQUE.md et docs/04-CAHIER-DES-CHARGES-BACKEND.md (si présent).
+Passe l'étape 4 (Développeur Frontend) en statut 🟡 En cours dans docs/STATUS.md.
+Rédige docs/03-CAHIER-DES-CHARGES-FRONTEND.md selon agents/frontend.md,
+implémente le dashboard météo animé avec fond dynamique selon la météo réelle et l'API REST publique gratuite,
+puis mets l'étape 4 en ✅ Terminé dans docs/STATUS.md.
 
 ```
 
@@ -173,7 +218,19 @@ Mets à jour docs/STATUS.md pour l'étape 4 (🟡 En cours), implémente le fron
 
 ```text
 Lis AGENTS.md, agents/qa.md, les cahiers des charges 01 à 04 et docs/STATUS.md.
-Mets à jour docs/STATUS.md pour l'étape 5 (🟡 En cours), audite le projet, ajoute les tests, rédige docs/05-CAHIER-DES-CHARGES-QA.md, puis mets l'étape 5 en ✅ Terminé (ou 🔴 Bloqué si No-Go) dans docs/STATUS.md.
+Mets à jour docs/STATUS.md pour l'étape 5 (🟡 En cours), audite le projet, ajoute les tests, rédige docs/05-CAHIER-DES-CHARGES-QA.md,
+puis mets l'étape 5 en ✅ Terminé (ou 🔴 Bloqué si No-Go) dans docs/STATUS.md.
+
+```
+
+###Exemple
+
+```text
+
+Lis AGENTS.md, agents/qa.md, docs/STATUS.md et les cahiers des charges dans docs/.
+Passe l'étape 5 en statut 🟡 En cours dans docs/STATUS.md.
+Vérifie le fonctionnement de l'application, exécute ou rédige les tests/vérifications prévues dans agents/qa.md, documente les résultats et éventuels correctifs,
+puis mets l'étape 5 en ✅ Terminé dans docs/STATUS.md.
 
 ```
 
@@ -181,7 +238,19 @@ Mets à jour docs/STATUS.md pour l'étape 5 (🟡 En cours), audite le projet, a
 
 ```text
 Lis AGENTS.md, agents/devops.md, les cahiers des charges 02 à 05 et docs/STATUS.md.
-Mets à jour docs/STATUS.md pour l'étape 6 (🟡 En cours), vérifie le build et les tests, rédige docs/06-CAHIER-DES-CHARGES-DEPLOIEMENT.md, mets à jour README.md du projet, puis passe l'étape 6 en ✅ Terminé dans docs/STATUS.md.
+Mets à jour docs/STATUS.md pour l'étape 6 (🟡 En cours), vérifie le build et les tests, rédige docs/06-CAHIER-DES-CHARGES-DEPLOIEMENT.md, mets à jour README.md du projet,
+puis passe l'étape 6 en ✅ Terminé dans docs/STATUS.md.
+
+```
+
+###Exemple
+
+```text
+
+Lis AGENTS.md, agents/release.md (ou la fiche de l'étape 6 dans agents/), docs/STATUS.md et l'ensemble des livrables.
+Passe l'étape 6 en statut 🟡 En cours dans docs/STATUS.md.
+Vérifie la propreté du dépôt, la documentation, le build/lancement et la conformité globale, mets à jour la documentation si nécessaire,
+puis mets l'étape 6 en ✅ Terminé dans docs/STATUS.md avec un résumé final clair.
 
 ```
 
