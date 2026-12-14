@@ -59,7 +59,7 @@ Chaque agent suit un protocole strict (`AGENTS.md`), lit sa fiche de rôle (`age
 Dans un premier terminal du Codespace, lance **FreeLLMAPI** (sur le port `3001`) sans modifier le dossier du projet :
 
 ```bash
-# Option A (recommandée) : démarrage direct via npx sans cloner de dépôt
+# Option A : démarrage direct via npx sans cloner de dépôt
 npx freellmapi
 
 ```
@@ -71,11 +71,8 @@ curl -fsSL [https://freellmapi.co/install.sh](https://freellmapi.co/install.sh) 
 ```
 
 ```bash
-# Option C : lancement depuis un clone séparé dans /tmp (hors du dossier projet)
-git clone [https://github.com/freellmapi/freellmapi.git](https://github.com/freellmapi/freellmapi.git) /tmp/freellmapi
-cd /tmp/freellmapi
-npm install
-npm run dev
+# Option C (recommandée): lancement depuis un clone séparé dans /tmp (hors du dossier projet)
+git clone https://github.com/tashfeenahmed/freellmapi.git /tmp/freellmapi && cd /tmp/freellmapi && npm install && printf "ENCRYPTION_KEY=%s\nPORT=3001\n" "$(openssl rand -hex 32)" > .env && npm run dev
 
 ```
 
