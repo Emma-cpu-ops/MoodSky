@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="description" content="Dashboard météo animé avec fond dynamique" />
+    <title>MoodSky - Météo en un coup d'œil</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" crossorigin src="/assets/main-DeUDckWs.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="location-section">
+        <span class="icon" aria-hidden="true">📍</span>
+        <input type="text" id="city-input" class="city-input" placeholder="Entrez une ville..." autocomplete="off" />
+      </div>
+      <button id="refresh-btn" class="refresh-btn" aria-label="Rafraîchir la météo">🔄</button>
+    </header>
+
+    <main id="weather-app" class="weather-bg" data-condition="clear">
+      <div class="skeleton" id="skeleton">
+        <div class="skeleton-temp"></div>
+        <div class="skeleton-label"></div>
+        <div class="skeleton-details"></div>
+      </div>
+
+      <div class="weather-content" hidden>
+        <div class="weather-card">
+          <div class="condition-icon" id="condition-icon" aria-label="Condition météo"></div>
+          <div class="temperature" id="temperature">--</div>
+          <div class="condition-text" id="condition-text"></div>
+          <div class="feels-like" id="feels-like"></div>
+          <div class="details" id="details"></div>
+        </div>
+
+        <details class="forecast-section">
+          <summary>📅 Prévisions 3 prochains jours</summary>
+          <div class="forecast-strip" id="forecast-strip"></div>
+        </details>
+      </div>
+    </main>
+
+    <div id="offline-banner" class="offline-banner" hidden role="status" aria-live="assertive">
+      Données locales (hors ligne)
+    </div>
+
+    <div id="error-toast" class="error-toast" role="alert" aria-live="assertive" hidden>
+      <span id="error-message"></span>
+      <button id="error-retry" class="error-retry">Réessayer</button>
+    </div>
+
+  </body>
+</html>
