@@ -1,0 +1,19 @@
+{
+  "name": "Agents Template Workspace",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postCreateCommand": "npm install -g @anthropic-ai/claude-code",
+  "forwardPorts": [3000, 3001],
+  "portsAttributes": {
+    "3001": {
+      "label": "FreeLLMAPI Router",
+      "onAutoForward": "notify"}
+    },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "pablodelucca.pixel-agents"
+      ]
+    }
+  }
+}     
