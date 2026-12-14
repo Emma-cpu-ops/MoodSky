@@ -1,5 +1,5 @@
 const CACHE_NAME = 'moodsky-v1';
-const ASSETS = ['/', '/index.html', '/styles.css', '/tokens.css'];
+const ASSETS = ['/', '/index.html', '/styles.css', '/assets/main.js'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
