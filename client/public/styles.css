@@ -1,5 +1,0 @@
-/* Import des styles tokens */
-@import url('/tokens.css');
-
-/* Reset minimal */
-*, *::before, *::after { margin: 0; padding: 0; }
