@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite';
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   root: '.',
+  base: command === 'build' && process.env.GITHUB_ACTIONS ? '/MoodSky/' : '/',
   publicDir: 'public',
   build: {
     outDir: 'dist',
@@ -16,4 +17,4 @@ export default defineConfig({
     host: true,
     port: 5173,
   },
-});
+}));
